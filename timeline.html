@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR PERFECT DATE - Episodes</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --netflix-black: #141414;
+            --white: #ffffff;
+            --light-grey: #e5e5e5;
+            --dark-grey: #181818;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--netflix-black);
+            color: var(--white);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            align-items: center;
+            padding: 20px 4%;
+            background: rgba(20, 20, 20, 0.95);
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.8rem;
+            margin-right: 30px;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--light-grey);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--netflix-red);
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+        }
+
+        .profile-icon {
+            margin-left: auto;
+            width: 36px;
+            height: 36px;
+            background-color: #333;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Content */
+        .timeline-container {
+            flex: 1;
+            padding: 50px 4%;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .series-info {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .timeline-header-title {
+            font-size: 3.5rem;
+            color: var(--white);
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .season-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #222;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: 1px solid #444;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+            margin-top: 30px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 14px;
+            top: 15px;
+            bottom: 20px;
+            width: 3px;
+            background-color: #333;
+            border-radius: 2px;
+        }
+
+        .timeline-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--netflix-red);
+            box-shadow: 0 0 12px var(--netflix-red);
+            transform-origin: top;
+            animation: growLine 2s ease-out forwards;
+        }
+
+        @keyframes growLine {
+            0% {
+                transform: scaleY(0);
+            }
+
+            100% {
+                transform: scaleY(1);
+            }
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInSlideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-item:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .timeline-item:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .timeline-item:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+
+        .timeline-item:nth-child(5) {
+            animation-delay: 1.2s;
+        }
+
+        .timeline-item:nth-child(6) {
+            animation-delay: 1.5s;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -53px;
+            top: 10px;
+            width: 34px;
+            height: 34px;
+            background-color: var(--netflix-black);
+            border: 4px solid var(--netflix-red);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.8);
+            z-index: 2;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .timeline-item:hover .timeline-marker {
+            background-color: var(--netflix-red);
+            transform: scale(1.15);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+
+        .episode-card {
+            background-color: var(--dark-grey);
+            border-radius: 8px;
+            border: 1px solid #333;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s, background-color 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            cursor: default;
+        }
+
+        .timeline-item:hover .episode-card {
+            border-color: #555;
+            background-color: #242424;
+            transform: translateX(10px) translateY(-5px);
+        }
+
+        .episode-header {
+            padding: 20px 25px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .episode-time {
+            font-size: 1.2rem;
+            color: var(--netflix-red);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .episode-length {
+            color: #808080;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .episode-body {
+            padding: 10px 25px 30px;
+        }
+
+        .episode-title {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-transform: uppercase;
+        }
+
+        .episode-title i {
+            color: var(--light-grey);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .timeline-item:hover .episode-title i {
+            color: var(--white);
+        }
+
+        .episode-desc {
+            font-size: 1.15rem;
+            color: var(--light-grey);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .location {
+            font-size: 1.05rem;
+            color: var(--white);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .location i {
+            color: var(--netflix-red);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline-container {
+                padding: 40px 20px;
+            }
+
+            .timeline-header-title {
+                font-size: 2.5rem;
+            }
+
+            .episode-card {
+                flex-direction: column;
+            }
+
+            .timeline-item:hover .episode-card {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <a href="index.html" class="logo">OURFLIX</a>
+        <div class="profile-icon">
+            <i class="fas fa-user" style="color: #aaa; font-size: 1.1rem;"></i>
+        </div>
+    </header>
+
+    <div class="timeline-container">
+        <div class="series-info">
+            <h1 class="timeline-header-title">OUR DATE - FULL STORY</h1>
+            <div class="season-selector">
+                <i class="fas fa-tv"></i> Season 1 - The Ultimate Weekend
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-line"></div>
+
+            <!-- Act 1 -->
+            <div class="timeline-item">
+                <div class="timeline-marker">1</div>
+                <div class="episode-card">
+                    <div class="episode-header">
+                        <div class="episode-time">17:00 PM</div>
+
+                    </div>
+                    <div class="episode-body">
+                        <h3 class="episode-title"><i class="fas fa-car"></i> ACT 1: PICK UP</h3>
+                        <p class="episode-desc">Mít will pick Bi up. </p>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 120 Hoàng Hoa Thám</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="timeline-item">
+                <div class="timeline-marker">2</div>
+                <div class="episode-card">
+                    <div class="episode-header">
+                        <div class="episode-time">17:15 PM</div>
+
+                    </div>
+                    <div class="episode-body">
+                        <h3 class="episode-title"><i class="fas fa-palette"></i> ACT 2: POTTERY WORKSHOP</h3>
+                        <p class="episode-desc">Create cute pottery pieces as
+                            souvenirs.</p>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 96ceremics Workshop</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="timeline-item">
+                <div class="timeline-marker">3</div>
+                <div class="episode-card">
+                    <div class="episode-header">
+                        <div class="episode-time">19:00 PM</div>
+
+                    </div>
+                    <div class="episode-body">
+                        <h3 class="episode-title"><i class="fas fa-utensils"></i> ACT 3: HAVING DINNER</h3>
+                        <p class="episode-desc">Having dinner after the workshop.</p>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> FungHa Dimsum</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Act 4 -->
+            <div class="timeline-item">
+                <div class="timeline-marker">4</div>
+                <div class="episode-card">
+                    <div class="episode-header">
+                        <div class="episode-time">21:00 PM</div>
+
+                    </div>
+                    <div class="episode-body">
+                        <h3 class="episode-title"><i class="fas fa-coffee"></i> ACT 4: COFFEE & CHILL</h3>
+                        <p class="episode-desc">Move to a chill space, enjoy some nice drinks, and talk the night away.
+                        </p>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> Đợi anh tìm =)))))</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Act 5 -->
+            <div class="timeline-item">
+                <div class="timeline-marker">5</div>
+                <div class="episode-card">
+                    <div class="episode-header">
+                        <div class="episode-time">23:00 PM or later</div>
+
+                    </div>
+                    <div class="episode-body">
+                        <h3 class="episode-title"><i class="fas fa-home"></i> <i class="fas fa-heart"></i> ACT 5: TAKE
+                            Bi HOME</h3>
+                        <p class="episode-desc">Taking Bi home safely. A beautiful and perfect end to Season 1!</p>
+                        <div class="location"><i class="fas fa-map-marker-alt"></i> 120 Hoàng Hoa Thám</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
